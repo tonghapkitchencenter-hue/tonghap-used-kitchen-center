@@ -208,13 +208,15 @@ img{
   background:var(--gold);
 }
 
+/* 메인 사진 하단 작은 문구 */
+
 .hero-region{
   margin:0;
   color:#ffffff;
-  font-size:clamp(17px,4.8vw,24px);
-  font-weight:700;
+  font-size:clamp(12px,3.5vw,17px);
+  font-weight:500;
   line-height:1.6;
-  letter-spacing:.06em;
+  letter-spacing:-.025em;
   text-shadow:0 2px 8px #00000090;
 }
 
@@ -261,7 +263,7 @@ img{
   stroke-linejoin:round;
 }
 
-/* 독립형 블로그 본문 */
+/* 독립형 본문 */
 
 main{
   padding:16px 12px 24px;
@@ -290,9 +292,11 @@ main{
   font-weight:800;
 }
 
+/* 본문 키워드 일반 글자 적용 */
+
 .story strong{
-  color:var(--green);
-  font-weight:800;
+  color:inherit;
+  font-weight:inherit;
 }
 
 .story-note{
@@ -315,136 +319,80 @@ main{
   border-top:1px solid var(--line);
 }
 
-/* 하단 SNS */
+/* SNS 글자형 버튼 */
 
-footer{
-  padding:28px clamp(15px,5vw,42px);
-  background:linear-gradient(
-    145deg,
-    #193b32,
-    #102a23
-  );
-  color:#e7e9e2;
-  text-align:center;
+.sns-section{
+  padding:28px 16px;
 }
 
-.footer-label{
-  margin-bottom:15px;
-  color:#dfc899;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.15em;
-}
-
-.sns-grid{
+.sns-links{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  max-width:680px;
+  margin:0 auto;
 }
 
-.sns{
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  padding:14px 3px;
-  border:1px solid #ffffff30;
-  border-radius:9px;
-  background:#ffffff09;
-  color:#ffffff;
-  font-size:11px;
+.sns-links a{
+  display:block;
+  padding:15px 8px;
+  border-radius:8px;
+  text-align:center;
+  text-decoration:none;
+  font-size:14px;
   font-weight:700;
-}
-
-.sns-icon{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:38px;
-  height:38px;
-  border-radius:9px;
-}
-
-.sns-icon svg{
-  width:28px;
-  height:28px;
 }
 
 .sns-blog{
   background:#03c75a;
+  color:#ffffff;
 }
 
 .sns-clip{
-  background:#ffffff;
+  background:#111111;
+  color:#ffffff;
 }
 
 .sns-instagram{
   background:linear-gradient(
-    145deg,
-    #7545d8,
-    #d62976,
-    #f9a43a
+    135deg,
+    #833ab4,
+    #fd1d1d,
+    #fcb045
   );
+  color:#ffffff;
 }
 
 .sns-youtube{
-  background:#ff0033;
+  background:#ff0000;
+  color:#ffffff;
 }
 
 /* 하단 회사정보 */
 
-.footer-brand{
-  margin-top:25px;
-  padding-top:23px;
-  border-top:1px solid #ffffff30;
-}
-
-.footer-brand strong{
-  display:block;
-  color:#ffffff;
-  font-size:clamp(21px,6vw,29px);
-  font-weight:900;
-  letter-spacing:-.045em;
-}
-
-.footer-brand small{
-  display:block;
-  margin-top:5px;
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:.18em;
-}
-
-.business{
-  margin-top:19px;
-}
-
-.business p{
-  margin:6px 0;
+.company-footer{
+  background:#202522;
+  color:#e5e5e5;
+  padding:35px 20px;
+  text-align:center;
   font-size:13px;
-  line-height:1.8;
+  line-height:1.9;
 }
 
-.business a{
+.company-footer strong{
+  font-size:19px;
   color:#ffffff;
 }
 
-.footnote{
-  margin-top:22px;
-  padding-top:16px;
-  border-top:1px solid #ffffff30;
-  color:#c2cdc5;
-  font-size:11px;
-  line-height:1.8;
+.company-footer a{
+  color:#e5e5e5;
+  text-decoration:none;
 }
 
-.copyright{
-  margin-top:18px;
-  color:#b4c1b8;
-  font-size:10px;
-  letter-spacing:.04em;
+.company-footer .copyright{
+  margin-top:20px;
+  font-size:11px;
+  color:#aaaaaa;
 }
 
 /* PC 및 태블릿 */
@@ -473,10 +421,6 @@ footer{
     line-height:2.1;
   }
 
-  .sns{
-    font-size:13px;
-  }
-
 }
 
 /* 소형 모바일 */
@@ -499,24 +443,6 @@ footer{
     font-size:15px;
   }
 
-  .sns-grid{
-    gap:5px;
-  }
-
-  .sns{
-    font-size:10px;
-  }
-
-  .sns-icon{
-    width:32px;
-    height:32px;
-  }
-
-  .sns-icon svg{
-    width:24px;
-    height:24px;
-  }
-
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -533,256 +459,261 @@ footer{
 <body>
 
 <div class="site">
+  <!-- 메인 사진 -->
 
-<header class="hero">
+<section class="hero">
 
-<img
-src="https://tonghapkitchencenter-hue.github.io/tonghap-used-kitchen-center/file_000000001288820bb791fe9b1a63cf0a.png"
-alt="업소용 주방에서 식재료를 준비하는 조리사와 주방기기"
-fetchpriority="high"
-decoding="async">
+  <img
+    src="file_000000001288820bb791fe9b1a63cf0a.png"
+    alt="울산 식당 주방에서 일하는 조리사와 업소용 주방기기"
+    fetchpriority="high"
+    decoding="async"
+  >
 
-<div class="hero-content">
+  <div class="hero-content">
 
-<h1>
-<span>울산에서 꿈을 담아</span>
-<span>시작했던 식당</span>
-<span class="highlight">이제는 새로운 출발을 위해</span>
-<span>정리해야 할 시간입니다</span>
-</h1>
+    <h1>
+      <span>울산에서 꿈을 담아</span>
+      <span>시작했던 식당</span>
+      <span>이제는 새로운 출발을 위해</span>
+      <span class="highlight">정리해야 할 시간입니다</span>
+    </h1>
 
-<div class="hero-line"
-aria-hidden="true"></div>
+    <div class="hero-line"></div>
 
-<p class="hero-region">
-울산광역시
-</p>
+    <p class="hero-region">
+      울산식당폐업 전문센터 빠른견적보기
+    </p>
 
-</div>
+  </div>
 
-</header>
+</section>
+
+<!-- 무료견적보기 -->
 
 <div class="quote">
 
-<a href="https://tonghap-used-center.github.io/tonghap-center/"
-aria-label="통합중고센터 무료견적 홈페이지 바로가기">
+  <a href="https://tonghap-used-center.github.io/tonghap-center/">
 
-<svg viewBox="0 0 24 24"
-aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="5" y="4" width="14" height="18" rx="2"/>
+      <path d="M9 4V2h6v2"/>
+      <path d="M8 9h8"/>
+      <path d="M8 13h8"/>
+      <path d="M8 17h5"/>
+    </svg>
 
-<path d="M5 3h10l4 4v14H5z"/>
-<path d="M15 3v5h4"/>
-<path d="M8 12h8M8 16h8"/>
-<path d="M8 8h3"/>
+    무료견적 보기
 
-</svg>
-
-무료견적보기
-
-</a>
+  </a>
 
 </div>
+
+<!-- 본문 시작 -->
 
 <main>
 
-<article class="story">
-<p class="greeting">
-안녕하세요.<br>
-통합중고주방센터 입니다.
-</p>
+  <article class="story">
 
-<p>
-오늘도 이른 아침부터 식재료를 준비하고 손님을 맞이하기 위해 분주하게 하루를 시작하셨을 울산의 식당 사장님들께 따뜻한 인사를 전합니다.
-</p>
+    <h2 style="
+      margin:0 0 35px;
+      color:#193b32;
+      font-size:clamp(21px,5.8vw,30px);
+      font-weight:800;
+      line-height:1.65;
+      letter-spacing:-.045em;
+    ">
+      울산에서 꿈을 담아 시작했던 식당 이제는 새로운 출발을 위해 정리해야 할 시간입니다
+    </h2>
 
-<p>
-누군가에게 식당은 한 끼의 식사를 해결하는 장소이지만 사장님에게는 가족의 생계를 책임지고 오랜 시간 꿈을 키워온 소중한 공간일 것입니다.
-</p>
+    <p class="greeting">
+      안녕하세요.
+    </p>
 
-<p>
-처음 가게를 계약하고 주방을 꾸미던 날, 어떤 음식을 만들어 손님들에게 대접할지 고민하며 하나씩 장만했던 주방기기에도 많은 추억이 담겨 있겠지요.
-</p>
+    <p>
+      식당 사장님들의 소중한 주방기기 매입과
+      매장 정리에 도움을 드리는
+      통합중고주방센터 입니다.
+    </p>
 
-<p>
-장사가 잘되는 날에는 몸이 힘들어도 웃을 수 있었지만 손님이 줄어들고 매출보다 지출을 먼저 걱정해야 하는 날들이 이어지면서 마음고생도 많으셨을 것입니다.
-</p>
+    <p>
+      어느덧 한 해를 마무리하는 12월도
+      중순에 접어들었습니다.
+      추운 날씨에도 이른 아침부터 식재료를
+      준비하고 손님을 맞이하시는 사장님들의
+      하루는 여전히 분주하실 텐데요.
+    </p>
 
-<p>
-울산 삼산동과 달동의 상권부터 무거동, 성남동, 송정동, 전하동 등에서 식당을 운영하시는 사장님들마다 저마다의 사정이 있으실 텐데요.
-</p>
+    <p>
+      처음 식당을 준비하던 날을 떠올려 보면
+      주방의 작은 집기 하나를 고르는 일에도
+      많은 고민과 정성이 들어갔을 것입니다.
+      냉장고의 크기부터 조리 공간의 배치,
+      손님들이 앉을 테이블까지 어느 것 하나
+      쉽게 결정할 수 있는 일이 아니었겠지요.
+    </p>
 
-<p>
-임대료와 인건비, 식재료 가격에 대한 부담이 커지면서 아무리 열심히 일해도 가게를 유지하기 어려운 상황을 마주할 수 있습니다.
-</p>
+    <p>
+      그렇게 시작했던 가게를 정리해야 하는
+      상황이 찾아오면 앞으로의 생활에 대한
+      걱정뿐 아니라 그동안 사용했던 주방기기와
+      집기들을 어떻게 처리해야 할지 막막해집니다.
+    </p>
 
-<p>
-그렇게 오랜 고민 끝에 <strong>울산식당폐업</strong> 을 결정하셨다면 이제는 남아 있는 주방기기와 기구의 가치를 확인하고 정리 순서를 계획하셔야 합니다.
-</p>
+    <p>
+      울산식당폐업 을 준비하고 계신다면
+      모든 물건을 한꺼번에 처분하기보다는
+      매입 가능한 주방기기부터 확인해 보시는
+      것이 좋습니다.
+    </p>
 
-<p>
-업소용 냉장고와 냉동고, 식기세척기, 가스레인지, 튀김기, 테이블냉장고, 작업대와 싱크대 등은 제조연도와 관리 상태에 따라 매입 가능 여부가 달라집니다.
-</p>
+    <p>
+      업소용 냉장고와 냉동고, 식기세척기,
+      가스레인지, 제빙기, 작업대 등은
+      제조연도와 제품 상태, 정상 작동 여부에
+      따라 매입 가능 여부가 달라집니다.
+    </p>
 
-<p>
-특히 비교적 최근에 구입하거나 교체한 주방기기가 있다면 철거 작업을 시작하기 전에 중고매입 견적부터 알아보시기를 바랍니다.
-</p>
+    <p>
+      특히 비교적 최근에 구입했거나
+      영업 중 새롭게 교체한 주방기기가 있다면
+      폐기하기 전에 중고 매입 가능 여부를
+      먼저 알아보시기 바랍니다.
+    </p>
 
-<div class="story-note">
+    <p>
+      저희 센터에서는 현 연도 기준
+      5년 이내의 주방기기 및 기구를 대상으로
+      제품 상태와 품목을 확인하여
+      매입 상담을 진행하고 있습니다.
+    </p>
 
-<p>
-식당을 정리하는 과정에서도 아직 남아 있는 주방기기의 가치를 확인하는 것이 불필요한 지출을 줄이는 첫걸음입니다.
-</p>
+    <p>
+      울산식당철거 를 알아보실 때에도
+      주방기기 반출 일정과 임대차 계약 종료일,
+      원상복구 범위를 함께 확인하시는 것이
+      중요합니다.
+    </p>
 
-</div>
+    <p>
+      매입 가능한 장비를 먼저 구분하고
+      철거가 필요한 부분을 정리하면
+      불필요한 폐기 비용과 작업 과정의
+      혼선을 줄이는 데 도움이 됩니다.
+    </p>
 
-<p>
-통합중고주방센터는 현재 연도 기준 제조연도 5년 이내의 주방기기 및 기구를 대상으로 제품 상태와 중고 유통 수요를 확인하여 매입 상담을 진행합니다.
-</p>
+    <p>
+      폐업 관련 철거지원금 역시 신청 자격과
+      지원 대상, 신청 시기 등을 사전에
+      확인하시기 바랍니다.
+      지원 여부는 해당 사업의 기준에 따라
+      달라질 수 있습니다.
+    </p>
 
-<p>
-정리할 주방기기의 전체 사진과 제조연도, 모델명, 수량 등을 준비해 주시면 매입 가능 여부를 확인하는 데 도움이 됩니다.
-</p>
+    <p>
+      삼산동과 달동, 무거동을 비롯하여
+      성남동, 송정동, 전하동, 언양 등
+      울산 지역에서 식당 정리를 준비하고
+      계신 사장님들의 상담을 받고 있습니다.
+    </p>
 
-<p>
-또한 <strong>울산식당철거</strong> 를 준비하고 계신다면 임대차 계약서에 명시된 원상복구 범위와 건물주와 협의한 내용을 먼저 확인해 두시는 것이 좋습니다.
-</p>
+    <p>
+      울산식당정리 과정에서 어떤 장비부터
+      판매해야 할지 고민되신다면
+      사용 중인 주방기기의 사진과 제조연도,
+      매장 위치를 함께 보내주세요.
+    </p>
 
-<p>
-주방기기의 반출과 내부 철거 일정을 따로 계획하지 않으면 작업이 지연되거나 불필요한 비용이 발생할 수 있기 때문입니다.
-</p>
+    <p>
+      매입 가능한 품목과 정리 일정을
+      확인하실 수 있도록 안내해 드리겠습니다.
+    </p>
 
-<p>
-폐업에 따른 점포철거비 지원사업도 알아보시기 바랍니다. 지원 대상과 신청 시기, 제출 서류 등은 해당 연도의 공식 사업 공고를 확인하시고 철거를 시작하기 전에 신청 조건을 검토하시는 것이 중요합니다.
-</p>
+    <div class="story-end">
 
-<p>
-무엇보다 <strong>울산식당정리</strong> 를 진행하는 사장님들께서는 마지막 영업일과 점포 반환 예정일 사이에 충분한 정리 시간을 확보하시기를 권해드립니다.
-</p>
+      <p>
+        오랜 시간 지켜온 가게를 정리한다는 것은
+        단순히 물건을 비우는 일만은 아닐 것입니다.
+        그동안의 수고와 노력까지 가볍게
+        여길 수는 없겠지요.
+      </p>
 
-<p>
-매입 가능한 주방기기와 별도로 처리해야 하는 물품을 구분하고 작업 일정을 계획한다면 조금이나마 수월하게 매장을 정리하실 수 있을 것입니다.
-</p>
+      <p>
+        새로운 출발을 준비하시는 사장님들의
+        앞날에 조금이나마 도움이 될 수 있도록
+        정성을 다해 상담해 드리겠습니다.
+      </p>
 
-<div class="story-end">
+      <p>
+        추운 날씨 건강 잘 챙기시고
+        남은 한 해도 평안하게 마무리하시기를
+        바랍니다.
+      </p>
 
-<p>
-하루에도 몇 번씩 마음을 다잡으며 지켜왔던 가게의 문을 닫는다는 것이 얼마나 어려운 결정인지 생각해 봅니다.
-</p>
+      <p>
+        감사합니다.
+      </p>
 
-<p>
-비록 지금은 식당 운영을 마무리해야 하는 시간이 찾아왔지만 그동안 쌓아오신 경험과 노력까지 사라지는 것은 아닐 것입니다.
-</p>
+      <p class="greeting">
+        통합중고주방센터 드림.
+      </p>
 
-<p>
-앞으로 준비하시는 새로운 일들이 조금 더 좋은 결실로 이어지고 그동안 바쁜 식당 운영으로 미뤄두었던 가족과의 시간도 되찾으셨으면 좋겠습니다.
-</p>
+    </div>
 
-<p>
-저희 통합중고주방센터도 사장님들의 소중한 주방기기를 정리하는 과정에서 정확한 제품 확인과 매입 상담으로 작은 보탬이 될 수 있도록 노력하겠습니다.
-</p>
-
-<p>
-어려운 시기에도 하루하루 최선을 다해 살아가시는 울산의 모든 식당 사장님들을 응원합니다.
-</p>
-
-<p>
-긴 글을 끝까지 읽어주셔서 진심으로 감사드리며 사장님과 가족분들의 앞날에 건강과 행복이 함께하시기를 기원합니다.
-</p>
-
-<p class="greeting">
-감사합니다.<br><br>
-통합중고주방센터 드림.
-</p>
-
-</div>
-
-</article>
+  </article>
 
 </main>
-<!-- SNS 연결 -->
-<section class="sns-section">
+
+<!-- 본문 종료 -->
+  <!-- 공식 SNS 연결 -->
+
+<section class="sns-section" aria-label="공식 SNS">
+
   <div class="sns-links">
 
-    <a href="BLOG_URL" target="_blank" rel="noopener"
-       style="background:#03c75a;color:#fff;">
+    <a class="sns-blog"
+       href="https://m.blog.naver.com/kimsuyoung0118"
+       target="_blank"
+       rel="noopener noreferrer">
       네이버 블로그
     </a>
 
-    <a href="CLIP_URL" target="_blank" rel="noopener"
-       style="background:#111;color:#fff;">
+    <a class="sns-clip"
+       href="https://naver.me/GtYTKGOO"
+       target="_blank"
+       rel="noopener noreferrer">
       네이버 클립
     </a>
 
-    <a href="INSTAGRAM_URL" target="_blank" rel="noopener"
-       style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);color:#fff;">
+    <a class="sns-instagram"
+       href="https://www.instagram.com/technician_kim_pro_82/"
+       target="_blank"
+       rel="noopener noreferrer">
       인스타그램
     </a>
 
-    <a href="YOUTUBE_URL" target="_blank" rel="noopener"
-       style="background:#ff0000;color:#fff;">
+    <a class="sns-youtube"
+       href="https://www.youtube.com/channel/UCo3Bu9YAJvMjAS2i_94Z3fQ"
+       target="_blank"
+       rel="noopener noreferrer">
       유튜브
     </a>
 
   </div>
+
 </section>
 
-<style>
-.sns-section {
-  padding:28px 16px;
-}
+<!-- 하단 회사정보 -->
 
-.sns-links {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  max-width:680px;
-  margin:0 auto;
-}
-
-.sns-links a {
-  display:block;
-  padding:15px 8px;
-  border-radius:8px;
-  text-align:center;
-  text-decoration:none;
-  font-size:14px;
-  font-weight:700;
-}
-
-.company-footer {
-  background:#202522;
-  color:#e5e5e5;
-  padding:35px 20px;
-  text-align:center;
-  font-size:13px;
-  line-height:1.9;
-}
-
-.company-footer strong {
-  font-size:19px;
-  color:#fff;
-}
-
-.company-footer a {
-  color:#e5e5e5;
-  text-decoration:none;
-}
-
-.company-footer .copyright {
-  margin-top:20px;
-  font-size:11px;
-  color:#aaa;
-}
-</style>
-
-<!-- 회사정보 -->
 <footer class="company-footer">
 
   <strong>통합중고주방센터</strong>
 
   <div>EVER KOREA</div>
 
-  <div>사업자등록번호 : 403-46-00681</div>
+  <div>
+    사업자등록번호 : 403-46-00681
+  </div>
 
   <div>
     전화번호 :
@@ -791,7 +722,9 @@ aria-hidden="true">
     </a>
   </div>
 
-  <div>카카오톡 : pg3040</div>
+  <div>
+    카카오톡 : pg3040
+  </div>
 
   <div>
     이메일 :
@@ -806,6 +739,8 @@ aria-hidden="true">
   </div>
 
 </footer>
+
+</div>
 
 </body>
 </html>
