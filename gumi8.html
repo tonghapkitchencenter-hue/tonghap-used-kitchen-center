@@ -224,23 +224,29 @@ summary:focus-visible {
 
 .hero-bottom {
   position:absolute;
-  left:4%;
-  right:4%;
+  left:3%;
+  right:3%;
   bottom:4.5%;
   text-align:center;
   color:#ffffff;
 }
 
-.hero-bottom a {
-  display:inline-block;
-  padding:6px 0;
+.hero-subtitle {
+  display:block;
+  margin:0;
+  padding:0;
   border:0;
   background:transparent;
   box-shadow:none;
-  font-size:clamp(12px,3.3vw,19px);
+  color:#ffffff;
+  font-size:clamp(11px,3.3vw,19px);
   font-weight:800;
   line-height:1.6;
-  text-shadow:0 2px 7px #000000;
+  letter-spacing:-.035em;
+  text-align:center;
+  white-space:nowrap;
+  text-shadow:0 2px 7px #000000,
+              0 1px 3px #000000;
 }
 
 .wrap {
@@ -859,6 +865,10 @@ summary:focus-visible {
     font-size:10px;
   }
 
+  .hero-subtitle {
+    font-size:11px;
+  }
+
   .equipment-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
@@ -930,9 +940,9 @@ fetchpriority="high">
 
 <div class="hero-bottom">
 
-<a href="#quote">
+<p class="hero-subtitle">
 구미식당폐업 정리 철거 전문업체
-</a>
+</p>
 
 </div>
 
